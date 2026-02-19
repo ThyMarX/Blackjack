@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Blackjack</h1>
+    <div id="board">
+        <p><b>Dealer Board:</b></p>
+        <div id="dealer">
+            <div id="dealerCards">
+                <p class="card">♠A</p>
+                <p class="card" style="color: red;">♥10</p>
+            </div>
+            <p id="dealerPoints">21</p>
+        </div>
+        <p><b>User Board:</b></p>
+        <div id="user">
+            <div id="userCards"></div>
+            <p id="userPoints">0</p>
+        </div>
+        <div id="buttons">
+            <button type="button" id="newGame" onclick="newGame()">Start new game</button>
+            <button type="button" id="hitMe" onclick="hitMe()" disabled>Hit me</button>
+            <button type="button" id="stand" onclick="stand()" disabled>Stand</button>
+        </div>
+        <p id="msg">Pro tip: Press "Start new game" to start a new game!</p>
+        <p id="aceMsg">Aces has the value of 11 for both players, until that player hits above 21 points.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

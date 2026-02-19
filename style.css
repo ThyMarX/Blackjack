@@ -1,0 +1,44 @@
+h1 {
+    color: black;
+}
+
+body{
+    max-width: 1200px;
+    margin: 0 min(80px, 10%);
+}
+
+#dealer, #user{
+    display: flex;
+    justify-items: center;
+}
+
+#dealerCards, #userCards{
+    border: 1px solid rgb(71, 66, 66);
+    border-radius: 15px;
+    width: 400px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    margin: 0 10px 10px 0;
+}
+
+.card{
+    border: 1px solid black;
+    width: 40px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s;
+    margin-left: 2px;
+}
+
+#aceMsg{
+    font-size: 13px;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
