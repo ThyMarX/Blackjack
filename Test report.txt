@@ -1,0 +1,7 @@
+# Test report:
+
+I made sure the program went through all the functions to see that they worked as intended.
+Furthermore i did some testing while building the program, such as:
+-console.log() to check different results
+-edit the code so the players draw specific cards
+-check that the deck losses a card when drawn, and resets when a new game begins

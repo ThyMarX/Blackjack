@@ -1,7 +1,7 @@
 // declaring used variables (dealer and user are understood two different players)
 let currentDeck = [];
 let currentCard;
-let dealerHand = [];
+let dealerHand = [];    // Stores the cards for ace check
 let dealerPoints = 0;
 let dealerAceCheck = 0;
 let userHand = [];
@@ -18,8 +18,6 @@ let hitMeBtn = document.getElementById("hitMe");
 let standBtn = document.getElementById("stand");
 let msg = document.getElementById("msg");
 let aceMsg = document.getElementById("aceMsg");
-
-//console.log(document.getElementById("msg"));
 
 function drawCard (player, dealerCon){
     // get random nr. <= to the size of the deck, and get that card
@@ -43,17 +41,13 @@ function drawCard (player, dealerCon){
         if (dealerCon === 1){   // The first time the dealer gets a card
             dealerCards.innerHTML += `<p class="card" style="background: grey;""></p>`; // Hides the first card
             dealerPointsHtml.innerText = "?";   // Technically not needed, but eh
-console.log("Test 1\n"+currentCard);
         } else if (dealerCon === 2 ) {  // The second time the dealer gets a card
             dealerCards.innerHTML += `<p class="card" style="color: `+currentCard[2]+`">`+currentCard[0]+`</p>`;
             dealerPointsHtml.innerText = "?";   // Hides the score
-console.log("Test 2\n"+currentCard);
         } else {
             dealerCards.innerHTML += `<p class="card" style="color: `+currentCard[2]+`">`+currentCard[0]+`</p>`;
             dealerPointsHtml.innerText = dealerPoints;
-console.log("Test 3\n"+currentCard);
         }
-console.log("---");
     } else if (player === 2) {
         userHand.push(currentCard[0])
         if (userAceCheck == 1 && currentCard[0].includes("A")) {
@@ -89,7 +83,6 @@ function newGame (){
     userHand = [];
     userPoints = 0;
     userAceCheck = 0;
-    //nrOfHitMes = 0;
     dealerCards.innerHTML = "";
     userCards.innerHTML = "";
     dealerPointsHtml.innerText = "0";
@@ -101,7 +94,7 @@ function newGame (){
     drawCard(2);
     drawCard(2);
     msg.innerText = "New game started :)";
-    aceMsg.innerText = "Aces has the value of 11 for both players, until that player hits above 21 points.";
+    aceMsg.innerText = `Aces has the value of "11" for both players, until that player hits above 21 points.`;
 }
 
 function hitMe (){
@@ -128,7 +121,6 @@ function stand (){
     dealerCards.innerHTML = "";
     dealerHand.forEach(element => {     // make dealer cards visible
         dealerCards.innerHTML += `<p class="card" style="color: `+element[2]+`">`+element[0]+`</p>`;
-console.log("Test 4\n"+element);
     });
     dealerPointsHtml.innerText = dealerPoints;  // make dealer score visible
     setTimeout(function() { 
