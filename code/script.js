@@ -1,7 +1,7 @@
 // declaring used variables (dealer and user are understood two different players)
 let currentDeck = [];
 let currentCard;
-let dealerHand = [];    // Stores the cards for ace check
+let dealerHand = [];    // Stores the cards for ace check (and so the dealer can reveal his cards)
 let dealerPoints = 0;
 let dealerAceCheck = 0;
 let userHand = [];
@@ -20,16 +20,15 @@ let msg = document.getElementById("msg");
 let aceMsg = document.getElementById("aceMsg");
 
 function drawCard (player, dealerCon){
-    // get random nr. <= to the size of the deck, and get that card
-    let currentCardNr = Math.floor(Math.random() * currentDeck.length);
-    currentCard = currentDeck[currentCardNr];   // make it 11 instead of currentCardNr for user ace testing
-    if (player === 1){
+    let currentCardNr = Math.floor(Math.random() * currentDeck.length); // get random nr. <= to the size of the deck, and get that card
+    currentCard = currentDeck[currentCardNr];   // --replace currentCardNr with "11" for User ace testing--
+    if (player === 1){  // Player 1 is the Dealer
         dealerHand.push(currentCard)
-        if (dealerAceCheck == 1 && currentCard[0].includes("A")) {
+        if (dealerAceCheck == 1 && currentCard[0].includes("A")) {  // If ace check has been set, see all future aces as having "1" value
             currentCard[1] - 10;
         }
-        dealerPoints = dealerPoints + currentCard[1];
-        if (dealerAceCheck == 0 && dealerPoints > 21) {
+        dealerPoints = dealerPoints + currentCard[1];   // Update the players points based on the drawn card"
+        if (dealerAceCheck == 0 && dealerPoints > 21) { // When the player first gets above 21 points, check for Aces, and adjust the players value"
             dealerAceCheck = 1;
             dealerHand.forEach(element => {
                 if (element[0].includes("A")) {
@@ -44,11 +43,11 @@ function drawCard (player, dealerCon){
         } else if (dealerCon === 2 ) {  // The second time the dealer gets a card
             dealerCards.innerHTML += `<p class="card" style="color: `+currentCard[2]+`">`+currentCard[0]+`</p>`;
             dealerPointsHtml.innerText = "?";   // Hides the score
-        } else {
+        } else {    // The other times the dealer draws a card
             dealerCards.innerHTML += `<p class="card" style="color: `+currentCard[2]+`">`+currentCard[0]+`</p>`;
             dealerPointsHtml.innerText = dealerPoints;
         }
-    } else if (player === 2) {
+    } else if (player === 2) {  // Player 2 is the User
         userHand.push(currentCard[0])
         if (userAceCheck == 1 && currentCard[0].includes("A")) {
             currentCard[1] - 10;
@@ -66,11 +65,10 @@ function drawCard (player, dealerCon){
         userCards.innerHTML += `<p class="card" style="color: `+currentCard[2]+`">`+currentCard[0]+`</p>`;
         userPointsHtml.innerText = userPoints;
     }
-    currentDeck.splice(currentCardNr, 1);   // make it 11 instead of currentCardNr for user ace testing
+    currentDeck.splice(currentCardNr, 1);  // --replace currentCardNr with "11" for User ace testing-
 }
 
-function newGame (){
-    // reset deck, hands, points, and the visual board
+function newGame (){    // reset deck, hands, points, and the visual board
     currentDeck = [
         ["♠A", 11, "black"],["♠2", 2, "black"],["♠3", 3, "black"],["♠4", 4, "black"],["♠5", 5, "black"],["♠6", 6, "black"],["♠7", 7, "black"],["♠8", 8, "black"],["♠9", 9, "black"],["♠10", 10, "black"],["♠J", 10, "black"],["♠Q", 10, "black"],["♠K", 10, "black"],
         ["♣A", 11, "black"],["♣2", 2, "black"],["♣3", 3, "black"],["♣4", 4, "black"],["♣5", 5, "black"],["♣6", 6, "black"],["♣7", 7, "black"],["♣8", 8, "black"],["♣9", 9, "black"],["♣10", 10, "black"],["♣J", 10, "black"],["♣Q", 10, "black"],["♣K", 10, "black"],
@@ -123,7 +121,7 @@ function stand (){
         dealerCards.innerHTML += `<p class="card" style="color: `+element[2]+`">`+element[0]+`</p>`;
     });
     dealerPointsHtml.innerText = dealerPoints;  // make dealer score visible
-    setTimeout(function() { 
+    setTimeout(function() {     // Gives 1 second pause so the User can see what happens
         if (dealerPoints < 17 || dealerPoints <= userPoints) {
             drawCard(1);
             stand();    // repeat loop
@@ -146,7 +144,7 @@ function endGame (condition){
                 alert(`Dealer points:`+dealerPoints+` | Your points: `+userPoints+`\n\nYou LOSE!`);
             } else if (dealerPoints == userPoints){
                 alert(`Dealer points:`+dealerPoints+` | Your points: `+userPoints+`\n\nIt's a TIE!`);
-            } /*else if (dealerPoints < userPoints) {   // This won't happen as the dealer will keep going until they are at least equal
+            } /*else if (dealerPoints < userPoints) {   // This won't happen as the dealer will keep going until they are at least equal, or they go over 21
                 alert(`Dealer points:`+dealerPoints+` | Your points: `+userPoints+`\n\nYou WIN!`);
             }*/
         } else if (condition == 3){

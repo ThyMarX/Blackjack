@@ -1,7 +1,8 @@
 # Test report:
 
-I made sure the program went through all the functions to see that they worked as intended.
-Furthermore i did some testing while building the program, such as:
--console.log() to check different results
--edit the code so the players draw specific cards
--check that the deck losses a card when drawn, and resets when a new game begins
+I had a test-driven development mindset while coding, and went through all the functions to see that they worked as intended without room for error.
+
+Some testing i did while building the program:
+-console.log() in different places to check different results of different functions as well as check that everything works as inteded.
+-edit draw() so the players draw specific cards, to test ace functionality.
+-check that the deck losses a card when drawn, and resets when a new game begins.
